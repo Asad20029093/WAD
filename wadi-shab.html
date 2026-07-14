@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wadi Shab · Oman's Hidden Paradise</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a1f1a;
+      color: #e2f0ea;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ===== ANIMATED BACKGROUND ===== */
+    .animated-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      background: linear-gradient(135deg, #0a2b23, #12453a, #1a6b5a, #0d3d32);
+      background-size: 400% 400%;
+      animation: gradientShift 18s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Floating particles / bubbles */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(90, 220, 190, 0.08);
+      animation: floatParticle 20s infinite ease-in-out;
+      backdrop-filter: blur(2px);
+      border: 1px solid rgba(90, 220, 190, 0.05);
+    }
+
+    .particle:nth-child(1) { width: 80px; height: 80px; left: 10%; animation-duration: 22s; }
+    .particle:nth-child(2) { width: 120px; height: 120px; right: 15%; animation-duration: 26s; animation-delay: 3s; }
+    .particle:nth-child(3) { width: 60px; height: 60px; left: 40%; top: 60%; animation-duration: 18s; animation-delay: 5s; }
+    .particle:nth-child(4) { width: 90px; height: 90px; right: 30%; top: 20%; animation-duration: 24s; animation-delay: 8s; }
+    .particle:nth-child(5) { width: 150px; height: 150px; left: 70%; top: 70%; animation-duration: 30s; animation-delay: 2s; }
+    .particle:nth-child(6) { width: 50px; height: 50px; left: 20%; top: 30%; animation-duration: 16s; animation-delay: 10s; }
+
+    @keyframes floatParticle {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+      25% { transform: translate(40px, -80px) scale(1.2); opacity: 0.6; }
+      50% { transform: translate(-20px, -140px) scale(0.9); opacity: 0.4; }
+      75% { transform: translate(60px, -60px) scale(1.1); opacity: 0.7; }
+    }
+
+    /* Glow orb */
+    .glow-orb {
+      position: fixed;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(40, 200, 160, 0.15), transparent 70%);
+      top: -100px;
+      right: -100px;
+      z-index: -1;
+      animation: glowPulse 8s ease-in-out infinite;
+    }
+
+    .glow-orb-2 {
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 200, 100, 0.08), transparent 70%);
+      bottom: -150px;
+      left: -150px;
+      z-index: -1;
+      animation: glowPulse 12s ease-in-out infinite reverse;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { transform: scale(1); opacity: 0.4; }
+      50% { transform: scale(1.3); opacity: 0.8; }
+    }
+
+    /* ===== LAYOUT ===== */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px 20px 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ===== NAV ===== */
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(10, 35, 28, 0.7);
+      backdrop-filter: blur(16px);
+      padding: 14px 30px;
+      border-radius: 80px;
+      margin-bottom: 40px;
+      border: 1px solid rgba(80, 200, 160, 0.15);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .nav-brand {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #b0f0dd;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-brand i {
+      color: #f5c15c;
+      margin-right: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links button {
+      background: transparent;
+      border: none;
+      color: #c0ded2;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .nav-links button:hover {
+      background: rgba(60, 200, 160, 0.15);
+      color: #fff;
+    }
+
+    .nav-links button.active {
+      background: linear-gradient(135deg, #1f8f78, #2bb89c);
+      color: white;
+      box-shadow: 0 4px 20px rgba(40, 200, 160, 0.3);
+    }
+
+    /* ===== PAGES ===== */
+    .page {
+      display: none;
+      animation: fadeInUp 0.5s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(24px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== CARDS ===== */
+    .glass-card {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(12px);
+      border-radius: 40px;
+      padding: 30px 34px;
+      border: 1px solid rgba(255,255,255,0.06);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+      transition: 0.3s;
+    }
+
+    .glass-card:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(80, 200, 160, 0.2);
+      transform: translateY(-3px);
+    }
+
+    h1 {
+      font-size: 3.6rem;
+      font-weight: 900;
+      background: linear-gradient(to right, #d4f5ea, #8adac6, #f5d78a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #baf0df;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    h2 i {
+      color: #f5c15c;
+      font-size: 2rem;
+    }
+
+    p, li {
+      line-height: 1.8;
+      color: #d4e8e0;
+      font-weight: 400;
+    }
+
+    .lead-text {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 760px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      h1 { font-size: 2.4rem; }
+      h2 { font-size: 1.6rem; }
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .feature-item i {
+      font-size: 1.6rem;
+      color: #f5c15c;
+      min-width: 36px;
+      margin-top: 4px;
+    }
+
+    .feature-item strong {
+      color: #c6f0e2;
+    }
+
+    .list-bullet {
+      list-style: none;
+      padding: 0;
+    }
+
+    .list-bullet li {
+      padding: 10px 0 10px 36px;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="%232bb89c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>') left center no-repeat;
+      background-size: 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .badge-light {
+      background: rgba(255,215,100,0.12);
+      padding: 4px 16px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      color: #f5d78a;
+      border: 1px solid rgba(255,215,100,0.1);
+    }
+
+    .mt-4 { margin-top: 28px; }
+
+    /* footer */
+    .footer {
+      text-align: center;
+      padding: 30px 0 10px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      margin-top: 44px;
+      font-size: 0.95rem;
+      opacity: 0.6;
+    }
+
+    .footer i {
+      color: #f5c15c;
+      margin: 0 6px;
+    }
+
+    /* scroll */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0a1f1a; }
+    ::-webkit-scrollbar-thumb { background: #2b9d84; border-radius: 10px; }
+  </style>
+</head>
+<body>
+
+  <!-- ===== ANIMATED BACKGROUND ===== -->
+  <div class="animated-bg"></div>
+  <div class="particles">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+  <div class="glow-orb"></div>
+  <div class="glow-orb-2"></div>
+
+  <!-- ===== CONTAINER ===== -->
+  <div class="container">
+
+    <!-- ===== NAV ===== -->
+    <nav class="nav-bar">
+      <div class="nav-brand">
+        <i class="fas fa-water"></i> Wadi Shab
+      </div>
+      <div class="nav-links">
+        <button class="active" data-page="home"><i class="fas fa-home"></i> Home</button>
+        <button data-page="about"><i class="fas fa-info-circle"></i> About</button>
+        <button data-page="activities"><i class="fas fa-hiking"></i> Activities</button>
+        <button data-page="plan"><i class="fas fa-map"></i> Plan</button>
+      </div>
+    </nav>
+
+    <!-- ============================================================ -->
+    <!-- PAGE: HOME -->
+    <!-- ============================================================ -->
+    <div id="home" class="page active">
+      <div class="glass-card">
+        <h1>Discover Wadi Shab</h1>
+        <p class="lead-text" style="font-size:1.4rem; margin-bottom:12px;">Oman's Hidden Natural Paradise</p>
+        <p>
+          Nestled in the Al Sharqiyah region, Wadi Shab is a breathtaking oasis of turquoise pools,
+          dramatic waterfalls, and ancient caves. Just 140 km from Muscat, this wadi offers an
+          unforgettable escape into nature's wonderland.
+        </p>
+        <div style="display:flex; gap:16px; flex-wrap:wrap; margin-top:18px;">
+          <span class="badge-light"><i class="fas fa-droplet"></i> Turquoise Pools</span>
+          <span class="badge-light"><i class="fas fa-mountain"></i> Canyons</span>
+          <span class="badge-light"><i class="fas fa-cave"></i> Hidden Caves</span>
+          <span class="badge-light"><i class="fas fa-water"></i> Waterfalls</span>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:28px;">
+        <div class="glass-card">
+          <h2><i class="fas fa-star"></i> Why Visit?</h2>
+          <ul class="list-bullet">
+            <li>Crystal-clear natural pools perfect for swimming</li>
+            <li>Spectacular mountain views &amp; photo opportunities</li>
+            <li>Thrilling hiking trails for all levels</li>
+            <li>Secret caves and cascading waterfalls</li>
+            <li>Family-friendly &amp; adventure-ready</li>
+            <li>One of Oman’s top natural wonders</li>
+          </ul>
+        </div>
+
+        <div class="glass-card">
+          <h2><i class="fas fa-bolt"></i> Quick Facts</h2>
+          <div class="feature-item">
+            <i class="fas fa-location-dot"></i>
+            <div><strong>Location:</strong> Al Sharqiyah, Oman</div>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-road"></i>
+            <div><strong>Distance:</strong> 140 km from Muscat</div>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-calendar"></i>
+            <div><strong>Best time:</strong> October – April</div>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-clock"></i>
+            <div><strong>Suggested stay:</strong> Full day</div>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-ticket"></i>
+            <div><strong>Entry:</strong> Free (boat crossing ~1 OMR)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card" style="margin-top:28px;">
+        <p style="font-size:1.1rem; text-align:center;">
+          <i class="fas fa-quote-left" style="color:#f5c15c; opacity:0.4;"></i>
+          Wadi Shab is where the desert meets paradise — a place where water carves stories into rock.
+          <i class="fas fa-quote-right" style="color:#f5c15c; opacity:0.4;"></i>
+        </p>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- PAGE: ABOUT -->
+    <!-- ============================================================ -->
+    <div id="about" class="page">
+      <div class="glass-card">
+        <h2><i class="fas fa-info-circle"></i> About Wadi Shab</h2>
+        <p class="lead-text">
+          Wadi Shab is a geological masterpiece shaped over millennia. The wadi stretches for several
+          kilometers, with dramatic cliffs and a series of emerald pools fed by natural springs.
+        </p>
+        <p style="margin-top:12px;">
+          The name "Shab" translates to "crack" or "gorge" in Arabic, a fitting description for the
+          narrow canyons that carve through the Hajar Mountains. The wadi is fed by underground springs
+          and seasonal rains, creating a year-round oasis in the arid landscape.
+        </p>
+      </div>
+
+      <div class="grid-2" style="margin-top:28px;">
+        <div class="glass-card">
+          <h2><i class="fas fa-tree"></i> Nature &amp; Wildlife</h2>
+          <ul class="list-bullet">
+            <li>Date palms &amp; acacia trees line the pools</li>
+            <li>Birdwatching: egrets, herons, and falcons</li>
+            <li>Small fish and aquatic life in the pools</li>
+            <li>Mountain goats on the cliffs</li>
+            <li>Rich diversity of desert flora</li>
+          </ul>
+        </div>
+
+        <div class="glass-card">
+          <h2><i class="fas fa-history"></i> Cultural Significance</h2>
+          <ul class="list-bullet">
+            <li>Ancient irrigation systems (falaj)</li>
+            <li>Traditional Omani farming terraces</li>
+            <li>Local villages preserving Bedouin heritage</li>
+            <li>Stories passed down through generations</li>
+            <li>Protected natural site under Omani law</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="glass-card" style="margin-top:28px;">
+        <h2><i class="fas fa-flag"></i> Oman Vision 2040</h2>
+        <p>
+          Tourism is a cornerstone of Oman Vision 2040. Wadi Shab exemplifies sustainable tourism by
+          balancing visitor experience with environmental protection. The site promotes local employment,
+          preserves cultural heritage, and showcases Oman's natural beauty to the world.
+        </p>
+        <div style="display:flex; gap:20px; flex-wrap:wrap; margin-top:16px;">
+          <span class="badge-light"><i class="fas fa-leaf"></i> Sustainable</span>
+          <span class="badge-light"><i class="fas fa-users"></i> Community-driven</span>
+          <span class="badge-light"><i class="fas fa-globe"></i> Global appeal</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- PAGE: ACTIVITIES -->
+    <!-- ============================================================ -->
+    <div id="activities" class="page">
+      <div class="glass-card">
+        <h2><i class="fas fa-hiking"></i> Activities &amp; Experiences</h2>
+        <p class="lead-text">
+          Wadi Shab offers adventures for every type of traveler. Here's what you can do:
+        </p>
+      </div>
+
+      <div class="grid-2" style="margin-top:28px;">
+        <div class="glass-card">
+          <h2 style="font-size:1.4rem;"><i class="fas fa-swimmer"></i> Swimming</h2>
+          <ul class="list-bullet">
+            <li>Pools range from 1m to 15m deep</li>
+            <li>Cool, crystal-clear water year-round</li>
+            <li>Perfect for families and experienced swimmers</li>
+            <li>Accessible via short hike from the boat drop-off</li>
+          </ul>
+        </div>
+
+        <div class="glass-card">
+          <h2 style="font-size:1.4rem;"><i class="fas fa-hiking"></i> Hiking</h2>
+          <ul class="list-bullet">
+            <li>Trails for all fitness levels</li>
+            <li>40-minute walk to the main pools</li>
+            <li>Challenging climbs to the upper caves</li>
+            <li>Stunning panoramic views from the ridges</li>
+          </ul>
+        </div>
+
+        <div class="glass-card">
+          <h2 style="font-size:1.4rem;"><i class="fas fa-cave"></i> Cave Exploration</h2>
+          <ul class="list-bullet">
+            <li>Hidden cave behind the waterfall</li>
+            <li>Swim through a narrow gorge to enter</li>
+            <li>Magical light beams inside the cave</li>
+            <li>Guided tours available on request</li>
+          </ul>
+        </div>
+
+        <div class="glass-card">
+          <h2 style="font-size:1.4rem;"><i class="fas fa-ship"></i> Boating</h2>
+          <ul class="list-bullet">
+            <li>Traditional Omani boat crossing (1 OMR)</li>
+            <li>Scenic 5-minute ride across the inlet</li>
+            <li>Operated by local fishermen</li>
+            <li>Accessible from the main parking area</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="glass-card" style="margin-top:28px;">
+        <h2><i class="fas fa-camera"></i> Photography Tips</h2>
+        <ul class="list-bullet" style="display:grid; grid-template-columns:1fr 1fr; gap:6px 20px;">
+          <li>Golden hour (sunrise/sunset) is magical</li>
+          <li>Use a polarizer to cut water reflections</li>
+          <li>Bring a waterproof camera or bag</li>
+          <li>Capture the cave's dramatic light beams</li>
+          <li>Drone flights require special permission</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- PAGE: PLAN -->
+    <!-- ============================================================ -->
+    <div id="plan" class="page">
+      <div class="glass-card">
+        <h2><i class="fas fa-map"></i> Plan Your Trip</h2>
+        <p class="lead-text">
+          Everything you need to know for an unforgettable visit to Wadi Shab.
+        </p>
+      </div>
+
+      <div class="grid-2" style="margin-top:28px;">
+        <div class="glass-card">
+          <h2 style="font-size:1.5rem;"><i class="fas fa-calendar-check"></i> Best Time</h2>
+          <ul class="list-bullet">
+            <li><strong>October – April:</strong> Pleasant weather, 20–28°C</li>
+            <li><strong>May – September:</strong> Very hot (35–45°C), not recommended</li>
+            <li><strong>Weekdays:</strong> Less crowded</li>
+            <li><strong>Arrive early:</strong> Before 9 AM for best experience</li>
+          </ul>
+        </div>
+
+        <div class="glass-card">
+          <h2 style="font-size:1.5rem;"><i class="fas fa-box"></i> What to Bring</h2>
+          <ul class="list-bullet">
+            <li><i class="fas fa-shoe-prints"></i> Hiking shoes (water-friendly)</li>
+            <li><i class="fas fa-water"></i> Swimwear &amp; towel</li>
+            <li><i class="fas fa-sun"></i> Sunscreen &amp; hat</li>
+            <li><i class="fas fa-bottle-water"></i> Water (2L per person)</li>
+            <li><i class="fas fa-camera"></i> Camera or phone bag</li>
+            <li><i class="fas fa-trash"></i> Trash bag (leave no trace)</li>
+          </ul>
+        </div>
+
+        <div class="glass-card">
+          <h2 style="font-size:1.5rem;"><i class="fas fa-car"></i> Getting There</h2>
+          <ul class="list-bullet">
+            <li><strong>From Muscat:</strong> ~1.5 hours drive</li>
+            <li>Take Route 17 towards Sur</li>
+            <li>Follow signs for "Wadi Shab"</li>
+            <li>Parking available (small fee)</li>
+            <li>Boat crossing: 1 OMR per person</li>
+          </ul>
+        </div>
+
+        <div class="glass-card">
+          <h2 style="font-size:1.5rem;"><i class="fas fa-shield-alt"></i> Safety &amp; Rules</h2>
+          <ul class="list-bullet">
+            <li>Swim with caution — depths vary</li>
+            <li>No alcohol or smoking</li>
+            <li>Keep the area clean — take your trash</li>
+            <li>Respect local culture and dress modestly</li>
+            <li>Emergency number: 9999 (Oman)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="glass-card" style="margin-top:28px; text-align:center;">
+        <p style="font-size:1.4rem; font-weight:500;">
+          <i class="fas fa-heart" style="color:#f5c15c;"></i>
+          "Take nothing but photos, leave nothing but footprints."
+          <i class="fas fa-heart" style="color:#f5c15c;"></i>
+        </p>
+        <div style="display:flex; justify-content:center; gap:18px; flex-wrap:wrap; margin-top:14px;">
+          <span class="badge-light"><i class="fas fa-clock"></i> Full day trip</span>
+          <span class="badge-light"><i class="fas fa-wallet"></i> Budget: 10–20 OMR</span>
+          <span class="badge-light"><i class="fas fa-star"></i> Rated #1 in Oman</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <div class="footer">
+      <i class="fas fa-leaf"></i> Wadi Shab · Sultanate of Oman
+      <span style="margin:0 12px;">✦</span>
+      <i class="fas fa-globe"></i> Discover Oman
+      <span style="margin:0 12px;">✦</span>
+      <i class="fas fa-water"></i> Turquoise Paradise
+    </div>
+
+  </div>
+
+  <!-- ===== JAVASCRIPT: PAGE NAVIGATION ===== -->
+  <script>
+    const buttons = document.querySelectorAll('.nav-links button');
+    const pages = {
+      home: document.getElementById('home'),
+      about: document.getElementById('about'),
+      activities: document.getElementById('activities'),
+      plan: document.getElementById('plan')
+    };
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', function() {
+        // Remove active class from all buttons
+        buttons.forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+
+        // Hide all pages
+        Object.values(pages).forEach(p => p.classList.remove('active'));
+
+        // Show the selected page
+        const pageId = this.getAttribute('data-page');
+        if (pages[pageId]) {
+          pages[pageId].classList.add('active');
+        }
+
+        // Scroll to top smoothly
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  </script>
+
+</body>
+</html>
